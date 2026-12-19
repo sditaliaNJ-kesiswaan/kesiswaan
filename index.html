@@ -4173,12 +4173,14 @@ function applyIdentityToDom() {
   document.getElementById('sidebarSchoolMotto').innerText = appState.slogan;
   document.getElementById('bannerSchoolMotto').innerText = '“' + appState.slogan + '”';
   
-  document.getElementById('sidebarAcademicYear').innerText = appState.academicYear;
+  
   document.getElementById('bannerAcademicYear').innerText = appState.academicYear;
   const sem = (appState.semester === 'Genap') ? 'Genap' : 'Ganjil';
-document.getElementById('sidebarAcademicYear').innerText = `${cleanYear} ${sem}`;
+document.getElementById('sidebarAcademicYear').innerText = `${appState.academicYear} ${sem}`;
 const semBadge = document.getElementById('bannerSemesterBadge');
 if (semBadge) semBadge.innerText = `Semester ${sem}`;
+  const semInput = document.getElementById('settingInputSemester');
+if (semInput) semInput.value = sem;
 
   if (document.getElementById('settingInputSchoolName')) {
     document.getElementById('settingInputSchoolName').value = appState.schoolName;
