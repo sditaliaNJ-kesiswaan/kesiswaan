@@ -429,7 +429,7 @@
               <div class="pt-1.5 border-t border-purple-300/20 flex items-center justify-between text-[11px]">
                 <span id="bannerAcademicYear" class="text-purple-200 font-semibold">TP 2026/2027</span>
                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-purple-300 text-brand-950 shadow-xs">
-                  <span class="w-1.5 h-1.5 rounded-full bg-brand-950 mr-1.5 animate-pulse"></span> Semester Ganjil
+                  <span class="w-1.5 h-1.5 rounded-full bg-brand-950 mr-1.5 animate-pulse"></span> <span id="bannerSemesterBadge">Semester Ganjil</span>
                 </span>
               </div>
             </div>
@@ -1693,6 +1693,7 @@ let appState = {
   currentView: 'dashboard',
   schoolName: 'SDIT ALIA NURUL JIHADI',
   academicYear: 'TP 2026/2027',
+  semester: 'Ganjil',
   slogan: 'Mendidik Dengan Keakraban dan Kasih Sayang',
   currentUser: {
     id: 1,
@@ -1778,6 +1779,7 @@ function loadPersistedData() {
         if (typeof updateDashboardStats === 'function') updateDashboardStats();
         if (typeof populateStudentSelectOptions === 'function') populateStudentSelectOptions();
         if (typeof initCharts === 'function') initCharts();
+        if (typeof applyIdentityToDom === 'function') applyIdentityToDom();
       } else {
         // Jika cloud masih kosong, simpan data awal ke cloud
         docRef.set(JSON.parse(JSON.stringify(appState)));
@@ -4148,6 +4150,7 @@ window.handleSaveSchoolIdentity = function(e) {
 
   if (name) appState.schoolName = name;
   if (year) appState.academicYear = year;
+  appState.semester = document.getElementById('settingInputSemester')?.value || 'Ganjil';
   if (motto) appState.slogan = motto;
 
   savePersistedData();
@@ -4165,6 +4168,10 @@ function applyIdentityToDom() {
   
   document.getElementById('sidebarAcademicYear').innerText = appState.academicYear;
   document.getElementById('bannerAcademicYear').innerText = appState.academicYear;
+  const sem = (appState.semester === 'Genap') ? 'Genap' : 'Ganjil';
+document.getElementById('sidebarAcademicYear').innerText = `${cleanYear} ${sem}`;
+const semBadge = document.getElementById('bannerSemesterBadge');
+if (semBadge) semBadge.innerText = `Semester ${sem}`;
 
   if (document.getElementById('settingInputSchoolName')) {
     document.getElementById('settingInputSchoolName').value = appState.schoolName;
